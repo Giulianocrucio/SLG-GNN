@@ -1,0 +1,79 @@
+# Search spaces stated in the thesis. Keys grouped on one axis receive the
+# same value, so SLG hidden dimensions and dropouts remain tied.
+spaces:
+  synthetic:
+    models:
+      gcn:
+        - keys: [optim.base_lr]
+          values: [0.005, 0.001]
+        - keys: [gnn.dim_inner]
+          values: [64, 128, 192]
+        - keys: [gnn.dropout]
+          values: [0.0, 0.01]
+        - keys: [gnn.layers_mp]
+          values: [3, 4, 5]
+      slg_sgc:
+        - keys: [optim.base_lr]
+          values: [0.005, 0.001]
+        - keys: [gnn.dim_inner, model.slg_mod2_hidden_dim]
+          values: [64, 128, 192]
+        - keys: [gnn.dropout, model.slg_mod2_dropout]
+          values: [0.0, 0.01]
+      gcn_slg_gcn:
+        - keys: [optim.base_lr]
+          values: [0.005, 0.001]
+        - keys: [gnn.dim_inner, model.slg_mod2_hidden_dim]
+          values: [64, 128, 192]
+        - keys: [gnn.dropout, model.slg_mod2_dropout]
+          values: [0.0, 0.01]
+      slg2_degree_deepset:
+        - keys: [optim.base_lr]
+          values: [0.005, 0.001]
+        - keys: [gnn.dim_inner, model.slg_mod2_hidden_dim]
+          values: [64, 128, 192]
+        - keys: [gnn.dropout, model.slg_mod2_dropout]
+          values: [0.0, 0.01]
+      slg2_static_sgc:
+        - keys: [optim.base_lr]
+          values: [0.005, 0.001]
+        - keys: [gnn.dim_inner, model.slg_mod2_hidden_dim]
+          values: [64, 128, 192]
+        - keys: [gnn.dropout, model.slg_mod2_dropout]
+          values: [0.0, 0.01]
+        - keys: [gnn.layers_mp]
+          values: [2, 3]
+
+  real:
+    models:
+      gcn:
+        - keys: [optim.base_lr]
+          values: [0.005, 0.01]
+        - keys: [gnn.dim_inner]
+          values: [64, 96, 128]
+        - keys: [gnn.dropout]
+          values: [0.0, 0.01, 0.005]
+        - keys: [gnn.layers_mp]
+          values: [3, 4, 5]
+      slg_sgc:
+        - keys: [optim.base_lr]
+          values: [0.005, 0.01]
+        - keys: [gnn.dim_inner, model.slg_mod2_hidden_dim]
+          values: [64, 96, 128]
+        - keys: [gnn.dropout, model.slg_mod2_dropout]
+          values: [0.0, 0.01, 0.005]
+      slg2_degree_deepset:
+        - keys: [optim.base_lr]
+          values: [0.005, 0.01]
+        - keys: [gnn.dim_inner, model.slg_mod2_hidden_dim]
+          values: [64, 96, 128]
+        - keys: [gnn.dropout, model.slg_mod2_dropout]
+          values: [0.0, 0.01, 0.005]
+      slg2_static_sgc:
+        - keys: [optim.base_lr]
+          values: [0.005, 0.01]
+        - keys: [gnn.dim_inner, model.slg_mod2_hidden_dim]
+          values: [64, 96, 128]
+        - keys: [gnn.dropout, model.slg_mod2_dropout]
+          values: [0.0, 0.01, 0.005]
+        - keys: [gnn.layers_mp]
+          values: [2, 3]

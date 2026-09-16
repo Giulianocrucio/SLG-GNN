@@ -1,0 +1,148 @@
+# Stable architecture settings. Dataset-specific loaders and training budgets
+# live in datasets/*.yaml; validation-selected values live in selected/*.yaml.
+models:
+  gcn:
+    dataset_profile: original
+    families: [synthetic, real]
+    config:
+      model:
+        type: gnn
+        graph_pooling: mean
+      gnn:
+        layers_pre_mp: 0
+        layers_mp: 3
+        layers_post_mp: 1
+        dim_inner: 128
+        layer_type: generalconv
+        stage_type: stack
+        batchnorm: true
+        act: relu
+        dropout: 0.0
+    family_config:
+      synthetic:
+        gnn:
+          layer_type: gcnconv
+    dataset_config:
+      zinc:
+        train:
+          eval_period: 10
+      enzymes:
+        gnn:
+          layers_pre_mp: 1
+          layer_type: gcnconv
+
+  slg_sgc:
+    dataset_profile: slg2
+    families: [synthetic, real]
+    config:
+      model:
+        type: slg_sgc
+        edge_decoding: dot
+        graph_pooling: mean
+        slg_pool_type: mean_max_sum_mlp
+        slg_mod2_hidden_dim: 128
+        slg_mod2_dropout: 0.0
+        slg_mod2_num_layers_ffn: 2
+        apply_optimization: true
+      gnn:
+        dim_inner: 128
+        layers_pre_mp: 0
+        layers_post_mp: 1
+        layer_type: generalconv
+        stage_type: stack
+        batchnorm: true
+        act: relu
+        dropout: 0.0
+    dataset_config:
+      zinc:
+        gnn:
+          layers_post_mp: 3
+          layer_type: gcnconv
+          stage_type: skipsum
+          agg: mean
+          normalize_adj: true
+      enzymes:
+        model:
+          use_sparse_tensor: true
+        gnn:
+          layers_post_mp: 3
+          layer_type: gcnconv
+          stage_type: skipsum
+          agg: mean
+          normalize_adj: true
+
+  gcn_slg_gcn:
+    dataset_profile: slg2
+    families: [synthetic]
+    config:
+      model:
+        type: gcn_slg_gcn
+        graph_pooling: mean
+        slg_pool_type: mean_max_sum_mlp
+        slg_mod2_hidden_dim: 128
+        slg_mod2_dropout: 0.0
+        slg_mod2_num_layers_ffn: 2
+        apply_optimization: true
+      gnn:
+        dim_inner: 128
+        dropout: 0.0
+
+  slg2_degree_deepset:
+    dataset_profile: slg2
+    families: [synthetic, real]
+    config:
+      model:
+        type: slg2_degree_deepset
+        graph_pooling: mean
+        slg_mod2_hidden_dim: 128
+        slg_mod2_dropout: 0.0
+        slg_mod2_num_layers_ffn: 2
+      gnn:
+        layers_pre_mp: 0
+        layers_mp: 0
+        layers_post_mp: 1
+        dim_inner: 128
+        dropout: 0.0
+    family_config:
+      synthetic:
+        train:
+          batch_size: 32
+        optim:
+          weight_decay: 0.0
+      real:
+        train:
+          eval_period: 5
+        model:
+          type: slg2_benchmark_degree_deepset
+        gnn:
+          layers_post_mp: 2
+
+  slg2_static_sgc:
+    dataset_profile: slg2
+    families: [synthetic, real]
+    config:
+      model:
+        type: slg2_static_sgc
+        graph_pooling: mean
+        slg_mod2_hidden_dim: 128
+        slg_mod2_dropout: 0.0
+        slg_mod2_num_layers_ffn: 2
+      gnn:
+        layers_pre_mp: 0
+        layers_mp: 3
+        layers_post_mp: 1
+        dim_inner: 128
+        dropout: 0.0
+    family_config:
+      synthetic:
+        train:
+          batch_size: 32
+        optim:
+          weight_decay: 0.0001
+      real:
+        train:
+          eval_period: 5
+        model:
+          type: slg2_benchmark_static_sgc
+        gnn:
+          layers_post_mp: 2

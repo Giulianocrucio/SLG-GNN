@@ -1,0 +1,246 @@
+# Validation-selected parameters used for the thesis table.
+dataset: substructure_dataset2
+selection:
+  metric: mse
+  mode: min
+tasks:
+  star:
+    models:
+      gcn:
+        dataset.substructure_task: star
+        gnn.layers_mp: 4
+        gnn.dim_inner: 192
+        gnn.dropout: 0.0
+        model.graph_pooling: add
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg_sgc:
+        dataset.substructure_task: star
+        gnn.dim_inner: 128
+        model.slg_mod2_hidden_dim: 128
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      gcn_slg_gcn:
+        dataset.substructure_task: star
+        gnn.dim_inner: 192
+        model.slg_mod2_hidden_dim: 192
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg2_degree_deepset:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: star
+        gnn.dim_inner: 64
+        model.slg_mod2_hidden_dim: 64
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        optim.weight_decay: 0.0
+        optim.base_lr: 0.001
+        optim.max_epoch: 300
+      slg2_static_sgc:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: star
+        gnn.dim_inner: 128
+        model.slg_mod2_hidden_dim: 128
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        gnn.layers_mp: 3
+        optim.base_lr: 0.001
+        optim.max_epoch: 300
+  triangle:
+    models:
+      gcn:
+        dataset.substructure_task: triangle
+        gnn.layers_mp: 5
+        gnn.dim_inner: 192
+        gnn.dropout: 0.0
+        model.graph_pooling: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg_sgc:
+        dataset.substructure_task: triangle
+        gnn.dim_inner: 64
+        model.slg_mod2_hidden_dim: 64
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      gcn_slg_gcn:
+        dataset.substructure_task: triangle
+        gnn.dim_inner: 192
+        model.slg_mod2_hidden_dim: 192
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg2_degree_deepset:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: triangle
+        gnn.dim_inner: 64
+        model.slg_mod2_hidden_dim: 64
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        optim.weight_decay: 0.0001
+        optim.base_lr: 0.001
+        optim.max_epoch: 300
+      slg2_static_sgc:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: triangle
+        gnn.dim_inner: 64
+        model.slg_mod2_hidden_dim: 64
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        gnn.layers_mp: 3
+        optim.base_lr: 0.001
+        optim.max_epoch: 300
+  tailed_triangle:
+    models:
+      gcn:
+        dataset.substructure_task: tailed_triangle
+        gnn.layers_mp: 3
+        gnn.dim_inner: 192
+        gnn.dropout: 0.0
+        model.graph_pooling: add
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg_sgc:
+        dataset.substructure_task: tailed_triangle
+        gnn.dim_inner: 192
+        model.slg_mod2_hidden_dim: 192
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      gcn_slg_gcn:
+        dataset.substructure_task: tailed_triangle
+        gnn.dim_inner: 192
+        model.slg_mod2_hidden_dim: 192
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg2_degree_deepset:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: tailed_triangle
+        gnn.dim_inner: 128
+        model.slg_mod2_hidden_dim: 128
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        optim.weight_decay: 0.0001
+        optim.base_lr: 0.001
+        optim.max_epoch: 300
+      slg2_static_sgc:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: tailed_triangle
+        gnn.dim_inner: 128
+        model.slg_mod2_hidden_dim: 128
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        gnn.layers_mp: 2
+        optim.base_lr: 0.001
+        optim.max_epoch: 300
+  chordal_cycle:
+    models:
+      gcn:
+        dataset.substructure_task: chordal_cycle
+        gnn.layers_mp: 5
+        gnn.dim_inner: 128
+        gnn.dropout: 0.0
+        model.graph_pooling: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg_sgc:
+        dataset.substructure_task: chordal_cycle
+        gnn.dim_inner: 64
+        model.slg_mod2_hidden_dim: 64
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      gcn_slg_gcn:
+        dataset.substructure_task: chordal_cycle
+        gnn.dim_inner: 192
+        model.slg_mod2_hidden_dim: 192
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg2_degree_deepset:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: chordal_cycle
+        gnn.dim_inner: 64
+        model.slg_mod2_hidden_dim: 64
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        optim.weight_decay: 0.0
+        optim.base_lr: 0.001
+        optim.max_epoch: 300
+      slg2_static_sgc:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: chordal_cycle
+        gnn.dim_inner: 64
+        model.slg_mod2_hidden_dim: 64
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        gnn.layers_mp: 3
+        optim.base_lr: 0.001
+        optim.max_epoch: 300
+  attributed_triangle:
+    models:
+      gcn:
+        dataset.substructure_task: attributed_triangle
+        gnn.layers_mp: 3
+        gnn.dim_inner: 192
+        gnn.dropout: 0.0
+        model.graph_pooling: attention
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg_sgc:
+        dataset.substructure_task: attributed_triangle
+        gnn.dim_inner: 128
+        model.slg_mod2_hidden_dim: 128
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      gcn_slg_gcn:
+        dataset.substructure_task: attributed_triangle
+        gnn.dim_inner: 192
+        model.slg_mod2_hidden_dim: 192
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        model.slg_pool_type: mean_max_sum_mlp
+        optim.base_lr: 0.005
+        optim.max_epoch: 300
+      slg2_degree_deepset:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: attributed_triangle
+        gnn.dim_inner: 64
+        model.slg_mod2_hidden_dim: 64
+        gnn.dropout: 0.01
+        model.slg_mod2_dropout: 0.01
+        optim.weight_decay: 0.0
+        optim.base_lr: 0.001
+        optim.max_epoch: 300
+      slg2_static_sgc:
+        dataset.substructure_dataset: dataset2
+        dataset.substructure_task: attributed_triangle
+        gnn.dim_inner: 64
+        model.slg_mod2_hidden_dim: 64
+        gnn.dropout: 0.0
+        model.slg_mod2_dropout: 0.0
+        gnn.layers_mp: 2
+        optim.base_lr: 0.001
+        optim.max_epoch: 300

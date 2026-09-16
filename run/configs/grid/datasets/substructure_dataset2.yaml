@@ -1,0 +1,41 @@
+dataset: substructure_dataset2
+family: synthetic
+tasks: [star, triangle, tailed_triangle, chordal_cycle, attributed_triangle]
+
+config:
+  out_dir: results
+  metric_best: mse
+  metric_agg: argmin
+  dataset:
+    format: PyG
+    name: SubstructureCounting
+    dir: datasets/substructure_counting
+    task: graph
+    task_type: regression
+    substructure_dataset: dataset2
+    substructure_task: triangle
+  train:
+    batch_size: 128
+    eval_period: 10
+    ckpt_period: 100
+    sampler: full_batch
+  model:
+    loss_fun: mse
+  optim:
+    optimizer: adam
+    max_epoch: 300
+    weight_decay: 0.0005
+
+profiles:
+  original:
+    dataset:
+      node_encoder: false
+      edge_encoder: false
+      substructure_use_l2: false
+  slg2:
+    dataset:
+      node_encoder: true
+      node_encoder_name: SubstructureCountingNode
+      edge_encoder: true
+      edge_encoder_name: SubstructureCountingEdge
+      substructure_use_l2: true

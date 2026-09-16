@@ -1,0 +1,24 @@
+# Reference CPU environment for Python 3.7 and PyTorch 1.12.1.
+--extra-index-url https://download.pytorch.org/whl/cpu
+--find-links https://data.pyg.org/whl/torch-1.12.1+cpu.html
+
+torch==1.12.1+cpu
+torch-geometric==2.3.1
+torch-scatter==2.1.0
+torch-sparse==0.6.16
+
+numpy==1.21.5
+networkx==2.6.3
+pandas==1.3.5
+scipy==1.7.3
+scikit-learn==1.0.2
+matplotlib==3.5.3
+seaborn==0.12.2
+PyYAML==6.0.1
+tqdm==4.67.1
+
+yacs==0.1.8
+tensorboardX==2.6.2.2
+deepsnap==0.2.1
+dgl==1.1.3
+ogb==1.3.6

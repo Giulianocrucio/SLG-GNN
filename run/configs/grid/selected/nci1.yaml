@@ -1,0 +1,48 @@
+# Parameters that produced the thesis results. Some values differ from the
+# published uniform grid; they are preserved here for provenance.
+dataset: nci1
+selection:
+  metric: accuracy
+  mode: max
+models:
+  gcn:
+    gnn.layers_mp: 4
+    gnn.dim_inner: 128
+    gnn.dropout: 0.01
+    model.graph_pooling: mean
+    train.batch_size: 128
+    optim.base_lr: 0.001
+    optim.max_epoch: 200
+  slg_sgc:
+    gnn.dim_inner: 96
+    model.slg_mod2_hidden_dim: 96
+    gnn.dropout: 0.0
+    model.slg_mod2_dropout: 0.01
+    gnn.layers_mp: 4
+    model.slg_mod2_num_layers_ffn: 2
+    model.graph_pooling: mean
+    train.batch_size: 32
+    optim.base_lr: 0.001
+    optim.max_epoch: 170
+  slg2_degree_deepset:
+    gnn.dim_inner: 96
+    model.slg_mod2_hidden_dim: 96
+    gnn.dropout: 0.0
+    model.slg_mod2_dropout: 0.0
+    optim.weight_decay: 0.0
+    optim.base_lr: 0.002
+    gnn.layers_mp: 0
+    gnn.layers_post_mp: 2
+    train.batch_size: 32
+    optim.max_epoch: 250
+  slg2_static_sgc:
+    gnn.dim_inner: 96
+    model.slg_mod2_hidden_dim: 96
+    gnn.dropout: 0.0
+    model.slg_mod2_dropout: 0.0
+    gnn.layers_mp: 3
+    gnn.layers_post_mp: 2
+    optim.weight_decay: 0.0001
+    optim.base_lr: 0.001
+    train.batch_size: 32
+    optim.max_epoch: 250
