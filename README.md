@@ -1,8 +1,14 @@
 # SLG2 GraphGym: Super Line Graph of Index 2
 
 This repository contains the implementation and experimental evaluation for
-the Master's thesis on **Higher-Order Graph Neural Networks via the Super Line
-Graph Transformation** $L_2(G)$.
+the Master's thesis on [Higher-Order Graph Neural Networks via the Super Line Graph Transformation](https://thesis.unipd.it/handle/20.500.12608/115830),
+with a focus on $L_2(G)$.
+
+**Definition.** Given $G=(V,E)$, the super line graph of index $k$ of $G$
+is $L_k(G)=(V_{L_k},E_{L_k})$, where
+$V_{L_k}=\{A\subseteq E\mid |A|=k\}$.
+Two distinct nodes $A,B\in V_{L_k}$ are adjacent if there exist distinct
+edges $e\in A$ and $f\in B$ that share an endpoint in $G$.
 
 It extends the [GraphGym repository](https://github.com/snap-stanford/GraphGym) with:
 
